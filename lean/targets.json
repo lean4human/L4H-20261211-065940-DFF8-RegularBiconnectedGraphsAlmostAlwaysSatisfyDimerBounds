@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-065940-DFF8-RegularBiconnectedGraphsAlmostAlwaysSatisfyDimerBounds",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $v\\ge 3$, let $\\mathcal C_v$ be the set of isomorphism classes of finite regular biconnected simple graphs with $v$ vertices. Let $\\mathcal A_v$ consist of those classes in $\\mathcal C_v$ for which the graph $G$ satisfies\n\n$$\n(\\Delta^k f_G)(i)\\le 0\n\\quad\\text{for every }k,i\\in\\mathbb Z\\text{ with }\n2\\le k\\le \\nu(G),\\quad 0\\le i\\le \\nu(G)-k.\n$$\n\nButera, Federbush and Pernici conjectured that\n\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal A_v|}{|\\mathcal C_v|}=1.\n$$",
+          "title": "Asymptotic prevalence of dimer bounds on regular biconnected graphs",
+          "value": "The conjecture asks whether a single regular biconnected graph chosen uniformly from the isomorphism classes at a given size satisfies the matching inequalities simultaneously at every allowed order and index with probability tending to one. The answer distinguishes a typical large graph from the exceptional graphs seen in finite enumerations."
+        },
+        "zh": {
+          "statement": "对每个整数 $v\\ge 3$，令 $\\mathcal C_v$ 为恰有 $v$ 个顶点的有限正则双连通简单图的同构类集合。令 $\\mathcal A_v$ 为其中代表图 $G$ 满足下列条件的同构类集合：\n\n$$\n(\\Delta^k f_G)(i)\\le 0\n\\quad\\text{对所有满足 }\n2\\le k\\le \\nu(G),\\quad 0\\le i\\le \\nu(G)-k\n\\text{ 的整数 }k,i.\n$$\n\nButera、Federbush 和 Pernici 猜想\n\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal A_v|}{|\\mathcal C_v|}=1.\n$$",
+          "title": "正则双连通图满足二聚体界的渐近比例",
+          "value": "猜想关心的是，从给定顶点数的正则双连通图同构类中均匀抽取一个类，其代表图同时满足所有允许阶数与起始指标的匹配不等式的概率是否趋于一。这个概率能刻画有限枚举中出现的违例在大图中有多常见。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paolo Butera",
+          "Paul Federbush",
+          "Mario Pernici"
+        ],
+        "locator": "Page five of the arXiv version, Section Three, Equation Eighteen and the sentence immediately following it. Section One on page two defines Equation One and its index range. Section Three on page six identifies the two bounds. Section Five on page sixteen restates the conjecture. arXiv 版第五页第三节，式十八及紧随其后的句子。第二页第一节定义式一及其指标范围。第六页第三节说明两式的界等价。第十六页第五节重述猜想。",
+        "path": "README.md",
+        "prior_credit": "Butera, Federbush and Pernici stated the limiting-frequency conjecture in their joint 2015 paper. They derived the second-order bound from the Heilmann–Lieb inequality and reported finite enumerations for higher orders. Butera、Federbush 和 Pernici 在二〇一五年的合著论文中提出这一比例极限猜想。他们从 Heilmann–Lieb 不等式推出二阶界，并报告了有限图上更高阶界的枚举结果。",
+        "revision": "c498016235882ed6fb18a02424c71bacb4bfa8da",
+        "sha256": "a4cbf8c5195ca70e06d3c62008ca65723fb94faee15602fd5811cfde685aa7bf"
+      },
+      "state": "preparing",
+      "target_digest": "8c400100409bca243a3257cf9bdd350891a0806ed2429eceac3718ca25670996"
+    }
+  }
 }
