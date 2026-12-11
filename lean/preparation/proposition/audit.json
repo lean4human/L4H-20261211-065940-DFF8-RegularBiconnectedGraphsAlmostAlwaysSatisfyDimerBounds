@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph class exists at every natural vertex size. The original ratio starts at size three, and the filter discards the two smaller positive sizes and zero.",
+      "clause": "isomorphism-class-count",
+      "conclusion": "The subtype of classes admitting a qualifying representative counts each selected class exactly once, regardless of the size of its automorphism group.",
+      "definitions": "A permutation realizes an isomorphism exactly when it preserves adjacency in both directions. The quotient therefore identifies all labellings of the same graph.",
+      "dependencies": "The encoding uses the finite vertex type, its permutations, simple graph adjacency, the graph quotient and the cardinality of a subtype.",
+      "hypotheses": "The denominator selects eligible representatives. The numerator selects representatives satisfying both eligibility and the matching bound. Both conditions are invariant under isomorphism.",
+      "nonvacuity": "There are finitely many edge sets on every fixed finite vertex set. At size three or greater the complete graph supplies at least one class in the denominator.",
+      "quantifiers": "For every vertex size, the quotient contains all simple graphs on the corresponding finite vertex set, with a separate cardinality for each selection predicate.",
+      "scope_and_credit": "The matching bound conjecture is from Section Three of the original paper. Counting isomorphism classes is the convention supported by its use of Nauty geng in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size cutoff implements the manuscript definition of biconnectedness. Excluding the finitely many smaller sizes leaves the stated limit unchanged.",
+      "clause": "regular-biconnected-simple-graphs",
+      "conclusion": "Exactly these eligible graphs feed the denominator, and eligibility applies unchanged to the numerator before the matching bounds are tested.",
+      "definitions": "SimpleGraph carries symmetric irreflexive adjacency. The neighbor subtype has cardinality equal to the vertex degree, and the induced graph on the singleton complement deletes that vertex.",
+      "dependencies": "The graph predicates use only Mathlib simple graphs, finite neighbor cardinalities, induced graphs and graph connectivity.",
+      "hypotheses": "Eligibility requires at least three vertices, regularity, connectivity, and connectivity after every single vertex deletion.",
+      "nonvacuity": "For every size at least three the complete graph has a common degree and remains connected after every required deletion.",
+      "quantifiers": "At each vertex size, a graph has a single common degree and the connectivity condition must hold after deletion of every vertex.",
+      "scope_and_credit": "Section Three describes regular biconnected graphs. The bipartite fixed degree condition in the preceding discussion belongs to the different graph positivity conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching has size zero. Subsets of a maximum matching show positivity at every size up to the matching number, and the disjointness condition bounds all matching sizes.",
+      "clause": "matching-count-and-logarithm",
+      "conclusion": "The cardinality defines the paper’s configuration count and the supremum of positive sizes gives its matching number for each graph.",
+      "definitions": "A matching is a finite set of unordered nonloop edges in the graph with no shared endpoint between distinct members. The weight is the natural logarithm of the factorial times the matching count.",
+      "dependencies": "This uses unordered pairs, finite sets, graph edge membership, natural cardinality and supremum, natural factorial and the real logarithm from Mathlib.",
+      "hypotheses": "Every counted edge lies in the graph edge set, and the disjointness test applies to all distinct edges in the chosen set.",
+      "nonvacuity": "Every logarithm used by an admissible difference has a positive argument, since its index is a size attained by a subset of a maximum matching.",
+      "quantifiers": "The matching count ranges over sets of edges of the specified size. The matching number ranges over all natural sizes with positive count.",
+      "scope_and_credit": "Section One and the paragraph following Equation Fifteen in Section Three define the graph matching count and matching number used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last allowed start uses the matching number as the largest argument. If the matching number is less than two, there are no admissible differences.",
+      "clause": "simultaneous-forward-difference-bounds",
+      "conclusion": "Every admissible difference must be nonpositive simultaneously. This property determines numerator membership and preserves equality as an allowed value.",
+      "definitions": "The forward difference subtracts the value at the current index from the value one step later. Iterating it the prescribed number of times gives the higher order difference.",
+      "dependencies": "The iteration uses Mathlib’s forward difference with unit step and the factorial weighted logarithm immediately above the inequality.",
+      "hypotheses": "The natural indices enforce nonnegativity. Their sum is at most the matching number, so no logarithm outside the admissible interval enters the difference.",
+      "nonvacuity": "Admissible orders and starting indices occur in eligible graphs of sufficiently large size. The factorial weighted counts in each admissible difference are positive.",
+      "quantifiers": "For each eligible graph, the property ranges over every order from two through its matching number and every nonnegative start through the matching number minus that order.",
+      "scope_and_credit": "Page six reduces Equation Eighteen to Equation One for orders at least two. The known second order case remains part of the stated range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean function has total real division at all natural sizes. Values at sizes below three are irrelevant to convergence along the atTop filter.",
+      "clause": "limiting-proportion",
+      "conclusion": "The quotient tends to one, which is equivalent to the proportion of classes with a violation tending to zero for this same graph class and weighting.",
+      "definitions": "The limit is that of a quotient of two finite cardinalities in the reals, with all eligible classes in the denominator and the satisfying classes in the numerator.",
+      "dependencies": "The conclusion uses the atTop filter on natural numbers and the neighborhood filter of the real number one.",
+      "hypotheses": "The manuscript begins at size three. For each such size at least the complete graph is eligible, so the displayed denominator is positive.",
+      "nonvacuity": "Arbitrarily large complete graphs make the denominator positive at every size in the tail. Their existence alone says nothing about the limiting proportion.",
+      "quantifiers": "The vertex count tends to infinity over natural numbers. At every size the numerator includes precisely the classes passing every admissible order and start.",
+      "scope_and_credit": "The sentence surrounding Equation Eighteen makes the frequency claim and Section Five restates it. A counterexample at one size does not decide this asymptotic question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "13577f288b1c5343295a41a4d7fdb8bf53b4ed090ee2aec26ef896de1b31bc21",
+  "repository": "lean4human/L4H-20261211-065940-DFF8-RegularBiconnectedGraphsAlmostAlwaysSatisfyDimerBounds",
+  "reviewer_operation": "site-review-PB_FuONo8Rp0qqnP2fHeO_RRM4PeUbVisCe0hw0C2kA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The comparison covers the graph universe and its isomorphism weighting, the complete eligibility predicate, the matching count and number, the logarithmic weight and its domain, every allowed difference and its sign, and the real proportion limit. The original conjecture is stated around Equation Eighteen on page five, reduced on page six to Equation One as defined on page two, and restated in Section Five. Page ten and the graph count tables document the enumeration convention. The question in Section Four about every graph through order four is separate, as is the normalized frequency conjecture on page nine.",
+  "source_digest": "a4cbf8c5195ca70e06d3c62008ca65723fb94faee15602fd5811cfde685aa7bf",
+  "target_id": "proposition"
+}
