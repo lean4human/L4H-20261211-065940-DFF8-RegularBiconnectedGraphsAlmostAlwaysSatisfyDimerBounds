@@ -24,6 +24,30 @@
           "value": "猜想关心的是，从给定顶点数的正则双连通图同构类中均匀抽取一个类，其代表图同时满足所有允许阶数与起始指标的匹配不等式的概率是否趋于一。这个概率能刻画有限枚举中出现的违例在大图中有多常见。"
         }
       },
+      "review": {
+        "boundary_cases": "The complete graph ensures a nonzero denominator from size three onward. Subsets of a maximum matching ensure positivity throughout the logarithm domain. The largest argument of an admissible difference may equal the matching number.",
+        "correspondence": {
+          "conclusion": "The real ratio of the number of satisfying classes to the number of all eligible classes tends to one as the natural vertex count tends to infinity.",
+          "correspondence": "Page six explicitly reduces Equation Eighteen to Equation One for the allowed orders. Lean mirrors the manuscript using graph isomorphism classes and a natural index inequality bounding the final argument of each difference.",
+          "definitions": "Dimer configurations are unordered sets of pairwise vertex disjoint edges. The matching number is the maximal configuration size. The difference operator has unit step and the weight is the logarithm of the factorial times the configuration count.",
+          "hypotheses": "The finite graph is simple, regular and biconnected. The admissible orders begin at two and the starting index is nonnegative and leaves room for the entire difference.",
+          "reviewer": "site-review-PB_FuONo8Rp0qqnP2fHeO_RRM4PeUbVisCe0hw0C2kA",
+          "scope": "The ratio pools all common degrees and applies to both bipartite and nonbipartite graphs. The paper does not specify a weighting in its conjecture sentence. Its enumerations motivate the manuscript convention of one vote per isomorphism class.",
+          "source_statement": "Butera, Federbush and Pernici conjecture in Section Three, page five, around Equation Eighteen that the fraction of regular biconnected graphs satisfying all admissible inequalities tends to one with the vertex count."
+        },
+        "dependencies": "The frozen target imports Mathlib for simple graphs and their induced subgraphs, finite cardinality, natural factorial, real logarithm, forward differences and filter convergence.",
+        "domains": "Vertex counts, degrees, matching sizes, orders and start indices are natural numbers. Logarithms, inequalities and the limiting ratio are real. The graph vertex type has exactly the given number of vertices.",
+        "evidence": {
+          "audit_sha256": "2ace029cf49707ccb766371a4b1687fc3ed7d154230e3eea6c823ebdc7c7e2b8",
+          "owner_pull_request": 1,
+          "proposal_sha256": "13577f288b1c5343295a41a4d7fdb8bf53b4ed090ee2aec26ef896de1b31bc21"
+        },
+        "nonvacuity": "The eligible classes are nonempty at every size from three onward, and graphs of arbitrarily large matching number occur within the class. The convergence statement therefore concerns an infinite tail with actual inequalities to test.",
+        "preparer": "site-publication-c498016235882ed6fb18a02424c71bacb4bfa8da",
+        "reviewer": "site-review-PB_FuONo8Rp0qqnP2fHeO_RRM4PeUbVisCe0hw0C2kA",
+        "source_sha256": "a4cbf8c5195ca70e06d3c62008ca65723fb94faee15602fd5811cfde685aa7bf",
+        "target_digest": "8c400100409bca243a3257cf9bdd350891a0806ed2429eceac3718ca25670996"
+      },
       "source": {
         "authors": [
           "Paolo Butera",
@@ -36,7 +60,7 @@
         "revision": "c498016235882ed6fb18a02424c71bacb4bfa8da",
         "sha256": "a4cbf8c5195ca70e06d3c62008ca65723fb94faee15602fd5811cfde685aa7bf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8c400100409bca243a3257cf9bdd350891a0806ed2429eceac3718ca25670996"
     }
   }
