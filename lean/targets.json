@@ -24,6 +24,30 @@
           "value": "猜想关心的是，从给定顶点数的正则双连通图同构类中均匀抽取一个类，其代表图同时满足所有允许阶数与起始指标的匹配不等式的概率是否趋于一。这个概率能刻画有限枚举中出现的违例在大图中有多常见。"
         }
       },
+      "review": {
+        "boundary_cases": "The first possible starting index is zero. At the maximum order only that index is tested. Graphs with matching number less than two have no index to test. Only finitely many vertex counts lie below three.",
+        "correspondence": {
+          "conclusion": "The proportion of eligible isomorphism classes satisfying the nonpositive difference bound simultaneously at all admissible pairs tends to one as the vertex count tends to infinity.",
+          "correspondence": "A representative on the canonical finite vertex set determines each graph class. Relabelling transports matchings, and the natural recursion applies the forward difference with step one at each successor order. The target tests the real ratio with the natural at-top filter.",
+          "definitions": "The target uses graph isomorphism classes, counts unordered vertex-disjoint edge sets, obtains the maximum matching size from the positive counts and takes the iterated unit forward difference of the natural logarithm of the factorial-weighted count.",
+          "hypotheses": "At each vertex count at least three, eligible graphs are finite, simple, regular and connected after any single-vertex deletion, in addition to being connected. The matching bounds use every order from two through the matching number and every permitted starting index.",
+          "reviewer": "site-review-EZTBUIQdypNIza3BjIS-uFjEgtAkJr9MpAkLz19AvHE",
+          "scope": "The frequency statement combines all regular degrees and both bipartiteness cases. The authors’ other frequency conjecture applies to the expression with an additional factorial, and their separate finite-graph question asks for universal bounds through order four.",
+          "source_statement": "Section Three on page five of the fixed preprint conjectures that the fraction of regular biconnected graphs satisfying Equation Eighteen at every allowed order and index tends to one. Page six explicitly reduces these bounds to Equation One."
+        },
+        "dependencies": "The frozen target imports Mathlib. Its graph, natural recursor, logarithm and filter definitions give the stated proposition without assuming any unproved lattice-virial conjecture.",
+        "domains": "Vertex counts, edge counts, matching sizes and difference orders use natural numbers. Graphs have unordered edges and the logarithms and ratios take values in the reals.",
+        "evidence": {
+          "audit_sha256": "376b2dd9edd4868c2395eb217306b962c8b2775f52f55296c935abbd7acda3ee",
+          "owner_pull_request": 2,
+          "proposal_sha256": "9ea7040dc16a9e4f50907370ce8fd07525f61f012376f636af168dc6a9bfbb49"
+        },
+        "nonvacuity": "A complete graph supplies a class for every size at least three. Subsets of a maximum matching give positive counts throughout every tested logarithm stencil.",
+        "preparer": "site-publication-e3478eb28f16a4118a2f6a965d2c2609d55dc1a0",
+        "reviewer": "site-review-EZTBUIQdypNIza3BjIS-uFjEgtAkJr9MpAkLz19AvHE",
+        "source_sha256": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659",
+        "target_digest": "810301723bd7f23168c8d0757ff66cf50fffef2b419b63345d3abecb2a25e8e1"
+      },
       "source": {
         "authors": [
           "Paolo Butera",
@@ -36,7 +60,7 @@
         "revision": "e3478eb28f16a4118a2f6a965d2c2609d55dc1a0",
         "sha256": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "810301723bd7f23168c8d0757ff66cf50fffef2b419b63345d3abecb2a25e8e1"
     }
   }
