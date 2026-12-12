@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graphs are undirected, with no loops or multiple edges. A graph is regular if every vertex has the same degree, and biconnected if it has at least three vertices, is connected and remains connected after deletion of any single vertex.",
+      "id": "eligible-graphs",
+      "lean_fragment": "let eligible (G : SimpleGraph (Fin v)) : Prop :=\n        3 ≤ v ∧\n          (∃ d : ℕ, ∀ x : Fin v, Nat.card {y : Fin v // G.Adj x y} = d) ∧\n          G.Connected ∧ (∀ x : Fin v, (G.induce {x}ᶜ).Connected)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The count gives each isomorphism class one vote and pools all regular degrees, including both bipartite and nonbipartite graphs.",
+      "id": "isomorphism-classes",
+      "lean_fragment": "let isomorphic (G H : SimpleGraph (Fin v)) : Prop :=\n        ∃ e : Fin v ≃ Fin v, ∀ x y : Fin v, G.Adj x y ↔ H.Adj (e x) (e y)\n      let GraphClass := Quot isomorphic\n      let classCount (P : SimpleGraph (Fin v) → Prop) : ℕ :=\n        Nat.card {C : GraphClass // ∃ G : SimpleGraph (Fin v), P G ∧ Quot.mk isomorphic G = C}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph $G$, let $N_G(i)$ count the sets of $i$ pairwise vertex-disjoint edges, and let $\\nu(G)$ be the largest $i$ for which $N_G(i)>0$.",
+      "id": "matching-count-and-maximum",
+      "lean_fragment": "let matchingCount (G : SimpleGraph (Fin v)) (i : ℕ) : ℕ :=\n        Nat.card {M : Finset (Sym2 (Fin v)) //\n          M.card = i ∧\n          (∀ e ∈ M, e ∈ G.edgeSet) ∧\n          (∀ e ∈ M, ∀ f ∈ M, e ≠ f → ∀ x ∈ e, x ∉ f)}\n      let satisfiesBounds (G : SimpleGraph (Fin v)) : Prop :=\n        let ν : ℕ := sSup {j : ℕ | 0 < matchingCount G j}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f_G(i)=\\ln(i!\\,N_G(i))$ for $0\\le i\\le \\nu(G)$.",
+      "id": "logarithm",
+      "lean_fragment": "let f (j : ℕ) : ℝ := Real.log ((j.factorial * matchingCount G j : ℕ) : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The operator $\\Delta$ is the unit forward difference $(\\Delta f)(i)=f(i+1)-f(i)$, and $\\Delta^k$ is its $k$-fold iterate.",
+      "id": "unit-forward-difference",
+      "lean_fragment": "Nat.rec (motive := fun _ => ℕ → ℝ) f (fun _ g j => g (j + 1) - g j) k i ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\Delta^k f_G)(i)\\le 0\n\\quad\\text{for every }k,i\\in\\mathbb Z\\text{ with }\n2\\le k\\le \\nu(G),\\quad 0\\le i\\le \\nu(G)-k.",
+      "id": "admissible-indices-and-sign",
+      "lean_fragment": "∀ k i : ℕ, 2 ≤ k → i + k ≤ ν →\n          Nat.rec (motive := fun _ => ℕ → ℝ) f (fun _ g j => g (j + 1) - g j) k i ≤ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $v\\ge 3$, let $\\mathcal C_v$ be the set of isomorphism classes of finite regular biconnected simple graphs with $v$ vertices. Let $\\mathcal A_v$ consist of those classes in $\\mathcal C_v$ for which the graph $G$ satisfies\n\n$$\n(\\Delta^k f_G)(i)\\le 0\n\\quad\\text{for every }k,i\\in\\mathbb Z\\text{ with }\n2\\le k\\le \\nu(G),\\quad 0\\le i\\le \\nu(G)-k.\n$$\n\nButera, Federbush and Pernici conjectured that\n\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal A_v|}{|\\mathcal C_v|}=1.\n$$",
+      "id": "limiting-proportion",
+      "lean_fragment": "      (classCount (fun G => eligible G ∧ satisfiesBounds G) : ℝ) /\n        (classCount eligible : ℝ))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e3478eb28f16a4118a2f6a965d2c2609d55dc1a0",
+  "reading": {
+    "en": {
+      "contribution": "The formalization counts graph isomorphism classes at each vertex count across all regular degrees, applies the iterated unit forward difference to the logarithm of the factorial-weighted matching count, and states convergence of the resulting proportion to one.",
+      "credit": "Paolo Butera, Paul Federbush and Mario Pernici posed the conjecture in their 2015 paper. They established the second-order case from the inequality of Heilmann and Lieb and reported finite tests of the higher-order bounds.",
+      "motivation": "Finite enumerations of regular biconnected graphs found violations of the matching bounds. The authors asked whether the proportion of graphs satisfying the bounds at every allowed order and starting index tends to one as the vertex count grows.",
+      "statement": "For each integer $v\\ge 3$, let $\\mathcal C_v$ be the set of isomorphism classes of finite regular biconnected simple graphs with $v$ vertices. Let $\\mathcal A_v$ consist of those classes in $\\mathcal C_v$ for which the graph $G$ satisfies\n\n$$\n(\\Delta^k f_G)(i)\\le 0\n\\quad\\text{for every }k,i\\in\\mathbb Z\\text{ with }\n2\\le k\\le \\nu(G),\\quad 0\\le i\\le \\nu(G)-k.\n$$\n\nButera, Federbush and Pernici conjectured that\n\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal A_v|}{|\\mathcal C_v|}=1.\n$$",
+      "title": "Asymptotic prevalence of dimer bounds on regular biconnected graphs"
+    },
+    "zh": {
+      "contribution": "形式化在每个顶点数下合计所有正则度数的图同构类，对阶乘加权的匹配计数取自然对数并反复施行单位前向差分，再表述满足全部差分界的图类比例趋于一。",
+      "credit": "Paolo Butera、Paul Federbush 和 Mario Pernici 在二〇一五年的合著论文中提出此猜想。他们用 Heilmann 和 Lieb 的不等式推出二阶界，并报告了更高阶的有限图检验。",
+      "motivation": "作者在正则双连通图的有限枚举中发现了匹配数界的违例，进而猜想随着顶点数增大，同时满足所有允许阶数和起始指标的界的图所占比例趋于一。",
+      "statement": "对每个整数 $v\\ge 3$，令 $\\mathcal C_v$ 为恰有 $v$ 个顶点的有限正则双连通简单图的同构类集合。令 $\\mathcal A_v$ 为其中代表图 $G$ 满足下列条件的同构类集合：\n\n$$\n(\\Delta^k f_G)(i)\\le 0\n\\quad\\text{对所有满足 }\n2\\le k\\le \\nu(G),\\quad 0\\le i\\le \\nu(G)-k\n\\text{ 的整数 }k,i.\n$$\n\nButera、Federbush 和 Pernici 猜想\n\n$$\n\\lim_{v\\to\\infty}\\frac{|\\mathcal A_v|}{|\\mathcal C_v|}=1.\n$$",
+      "title": "正则双连通图满足二聚体界的渐近比例"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-065940-DFF8-RegularBiconnectedGraphsAlmostAlwaysSatisfyDimerBounds",
+  "review_scope": {
+    "boundary_cases": "The first possible starting index is zero. At the maximum order only that index is tested. Graphs with matching number less than two have no index to test. Only finitely many vertex counts lie below three.",
+    "correspondence": {
+      "conclusion": "The proportion of eligible isomorphism classes satisfying the nonpositive difference bound simultaneously at all admissible pairs tends to one as the vertex count tends to infinity.",
+      "correspondence": "A representative on the canonical finite vertex set determines each graph class. Relabelling transports matchings, and the natural recursion applies the forward difference with step one at each successor order. The target tests the real ratio with the natural at-top filter.",
+      "definitions": "The target uses graph isomorphism classes, counts unordered vertex-disjoint edge sets, obtains the maximum matching size from the positive counts and takes the iterated unit forward difference of the natural logarithm of the factorial-weighted count.",
+      "hypotheses": "At each vertex count at least three, eligible graphs are finite, simple, regular and connected after any single-vertex deletion, in addition to being connected. The matching bounds use every order from two through the matching number and every permitted starting index.",
+      "reviewer": "site-review-EZTBUIQdypNIza3BjIS-uFjEgtAkJr9MpAkLz19AvHE",
+      "scope": "The frequency statement combines all regular degrees and both bipartiteness cases. The authors’ other frequency conjecture applies to the expression with an additional factorial, and their separate finite-graph question asks for universal bounds through order four.",
+      "source_statement": "Section Three on page five of the fixed preprint conjectures that the fraction of regular biconnected graphs satisfying Equation Eighteen at every allowed order and index tends to one. Page six explicitly reduces these bounds to Equation One."
+    },
+    "dependencies": "The frozen target imports Mathlib. Its graph, natural recursor, logarithm and filter definitions give the stated proposition without assuming any unproved lattice-virial conjecture.",
+    "domains": "Vertex counts, edge counts, matching sizes and difference orders use natural numbers. Graphs have unordered edges and the logarithms and ratios take values in the reals.",
+    "nonvacuity": "A complete graph supplies a class for every size at least three. Subsets of a maximum matching give positive counts throughout every tested logarithm stencil.",
+    "preparer": "site-publication-e3478eb28f16a4118a2f6a965d2c2609d55dc1a0",
+    "reviewer": "site-review-EZTBUIQdypNIza3BjIS-uFjEgtAkJr9MpAkLz19AvHE",
+    "source_sha256": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659",
+    "target_digest": "810301723bd7f23168c8d0757ff66cf50fffef2b419b63345d3abecb2a25e8e1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo Butera",
+      "Paul Federbush",
+      "Mario Pernici"
+    ],
+    "locator": "Page five of the arXiv version, Section Three, Equation Eighteen and the sentence immediately following it. Section One on page two defines Equation One and its index range. Section Three on page six identifies the two bounds. Section Five on page sixteen restates the conjecture. arXiv 版第五页第三节，式十八及紧随其后的句子。第二页第一节定义式一及其指标范围。第六页第三节说明两式的界等价。第十六页第五节重述猜想。",
+    "path": "README.md",
+    "prior_credit": "Butera, Federbush and Pernici stated the limiting-frequency conjecture in their joint 2015 paper. They derived the second-order bound from the Heilmann–Lieb inequality and reported finite enumerations for higher orders. Butera、Federbush 和 Pernici 在二〇一五年的合著论文中提出这一比例极限猜想。他们从 Heilmann–Lieb 不等式推出二阶界，并报告了有限图上更高阶界的枚举结果。",
+    "revision": "e3478eb28f16a4118a2f6a965d2c2609d55dc1a0",
+    "sha256": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659"
+  },
+  "source_digest": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659",
+  "sources": {
+    "README.md": {
+      "sha256": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  Filter.Tendsto\n    (fun v : ℕ =>\n      let isomorphic (G H : SimpleGraph (Fin v)) : Prop :=\n        ∃ e : Fin v ≃ Fin v, ∀ x y : Fin v, G.Adj x y ↔ H.Adj (e x) (e y)\n      let GraphClass := Quot isomorphic\n      let classCount (P : SimpleGraph (Fin v) → Prop) : ℕ :=\n        Nat.card {C : GraphClass // ∃ G : SimpleGraph (Fin v), P G ∧ Quot.mk isomorphic G = C}\n      let eligible (G : SimpleGraph (Fin v)) : Prop :=\n        3 ≤ v ∧\n          (∃ d : ℕ, ∀ x : Fin v, Nat.card {y : Fin v // G.Adj x y} = d) ∧\n          G.Connected ∧ (∀ x : Fin v, (G.induce {x}ᶜ).Connected)\n      let matchingCount (G : SimpleGraph (Fin v)) (i : ℕ) : ℕ :=\n        Nat.card {M : Finset (Sym2 (Fin v)) //\n          M.card = i ∧\n          (∀ e ∈ M, e ∈ G.edgeSet) ∧\n          (∀ e ∈ M, ∀ f ∈ M, e ≠ f → ∀ x ∈ e, x ∉ f)}\n      let satisfiesBounds (G : SimpleGraph (Fin v)) : Prop :=\n        let ν : ℕ := sSup {j : ℕ | 0 < matchingCount G j}\n        let f (j : ℕ) : ℝ := Real.log ((j.factorial * matchingCount G j : ℕ) : ℝ)\n        ∀ k i : ℕ, 2 ≤ k → i + k ≤ ν →\n          Nat.rec (motive := fun _ => ℕ → ℝ) f (fun _ g j => g (j + 1) - g j) k i ≤ 0\n      (classCount (fun G => eligible G ∧ satisfiesBounds G) : ℝ) /\n        (classCount eligible : ℝ))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "810301723bd7f23168c8d0757ff66cf50fffef2b419b63345d3abecb2a25e8e1"
+  },
+  "target_id": "proposition"
+}
