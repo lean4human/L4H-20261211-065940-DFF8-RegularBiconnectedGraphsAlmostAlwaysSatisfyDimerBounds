@@ -33,11 +33,11 @@
         "locator": "Page five of the arXiv version, Section Three, Equation Eighteen and the sentence immediately following it. Section One on page two defines Equation One and its index range. Section Three on page six identifies the two bounds. Section Five on page sixteen restates the conjecture. arXiv 版第五页第三节，式十八及紧随其后的句子。第二页第一节定义式一及其指标范围。第六页第三节说明两式的界等价。第十六页第五节重述猜想。",
         "path": "README.md",
         "prior_credit": "Butera, Federbush and Pernici stated the limiting-frequency conjecture in their joint 2015 paper. They derived the second-order bound from the Heilmann–Lieb inequality and reported finite enumerations for higher orders. Butera、Federbush 和 Pernici 在二〇一五年的合著论文中提出这一比例极限猜想。他们从 Heilmann–Lieb 不等式推出二阶界，并报告了有限图上更高阶界的枚举结果。",
-        "revision": "c498016235882ed6fb18a02424c71bacb4bfa8da",
-        "sha256": "a4cbf8c5195ca70e06d3c62008ca65723fb94faee15602fd5811cfde685aa7bf"
+        "revision": "e3478eb28f16a4118a2f6a965d2c2609d55dc1a0",
+        "sha256": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659"
       },
       "state": "preparing",
-      "target_digest": "8c400100409bca243a3257cf9bdd350891a0806ed2429eceac3718ca25670996"
+      "target_digest": "810301723bd7f23168c8d0757ff66cf50fffef2b419b63345d3abecb2a25e8e1"
     }
   }
 }
