@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The three-vertex threshold excludes smaller sizes. On three vertices the complete graph has a connected two-vertex graph after any deletion.",
+      "clause": "eligible-graphs",
+      "conclusion": "The population consists of exactly the eligible finite regular biconnected simple graphs on the indicated vertex set before taking isomorphism classes.",
+      "definitions": "A simple graph supplies symmetric loopless adjacency. Counting the adjacent vertices gives the degree, and the graph induced on the complement of a singleton gives the vertex-deleted graph.",
+      "dependencies": "This clause uses Mathlib simple graphs, adjacency, induced graphs, connectedness and finite cardinality.",
+      "hypotheses": "The predicate requires at least three vertices, regularity, connectivity and connectivity after each single-vertex deletion.",
+      "nonvacuity": "For every vertex count at least three, the complete graph has a common degree and meets both connectivity requirements.",
+      "quantifiers": "At each natural vertex count, eligibility takes a single common degree for all vertices and checks deletion at every vertex.",
+      "scope_and_credit": "The graph population comes from Section Three of Butera, Federbush and Pernici and the simple graph convention in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Graphs with nontrivial automorphisms have the same weight as any other class, and eligible bipartite and nonbipartite graphs enter the same count.",
+      "clause": "isomorphism-classes",
+      "conclusion": "Each unlabeled eligible graph contributes one class to the denominator. Each class satisfying the matching bounds contributes one class to the numerator.",
+      "definitions": "The quotient identifies graph relabellings. A subclass is counted if a representative satisfies the given predicate.",
+      "dependencies": "Finite graph relabellings preserve adjacency, degrees, induced connectivity and matching counts by bijection of vertices and edges.",
+      "hypotheses": "The denominator predicate requires eligibility. The numerator adds the matching bound, which is invariant under relabelling.",
+      "nonvacuity": "A complete graph supplies a denominator class for each admitted size, and the finite set of labelled graphs bounds the number of classes.",
+      "quantifiers": "At each size, two graphs are identified exactly when some permutation preserves and reflects adjacency for every pair of vertices.",
+      "scope_and_credit": "The paper describes a fraction of regular biconnected graphs at fixed vertex count. Its Nauty enumerations and reported automorphism statistics support the equal-class interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty edge set is the unique size-zero matching. Sizes above half the vertex count have zero matching count.",
+      "clause": "matching-count-and-maximum",
+      "conclusion": "The finite cardinality gives the number of matchings of the specified size and the supremum gives the maximum matching size.",
+      "definitions": "An edge set represents an unordered matching when every edge belongs to the graph and distinct edges have disjoint endpoint sets.",
+      "dependencies": "The calculation uses the unordered edge type, graph edge set, finite sets, natural cardinality and the natural supremum.",
+      "hypotheses": "The graph is finite and simple. Using unordered pairs for edges and finite sets for matchings enforces the counting convention.",
+      "nonvacuity": "A maximum matching exists because size zero occurs and the positive-count sizes are bounded. Its subsets witness all smaller sizes.",
+      "quantifiers": "For each graph and natural size, the count ranges over finite edge sets of that size, and the supremum ranges over sizes with positive counts.",
+      "scope_and_credit": "Section One gives the matching number and Section Three defines the dimer count as the number of configurations of the specified size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty matching gives a logarithm of one at size zero. At maximum size, the existence of a maximum matching still gives a positive argument.",
+      "clause": "logarithm",
+      "conclusion": "The real natural logarithm is applied to precisely the factorial-weighted matching count from Equation One.",
+      "definitions": "The argument multiplies the factorial of the matching size by the associated matching count in the naturals and casts the product to the reals.",
+      "dependencies": "Mathlib provides the factorial, natural-to-real coercion and real logarithm. Positivity follows from the preceding matching-count definition.",
+      "hypotheses": "Every index used lies between zero and the matching number. A submatching of a maximum matching gives a positive count at each such index.",
+      "nonvacuity": "Both the factorial and the matching count are positive throughout the specified index interval, making the ordinary real logarithm applicable.",
+      "quantifiers": "For each graph the logarithm is evaluated at the matching sizes that appear in the admissible finite-difference stencil.",
+      "scope_and_credit": "The authors write this factorial-weighted logarithm in Equation One. The separate expression in Equation Two has an additional factorial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An order-zero recursion returns the base function. Each successor extends the evaluation interval by one forward index.",
+      "clause": "unit-forward-difference",
+      "conclusion": "Induction on the order identifies the recursive value with the stated iterated unit forward difference, with the same orientation.",
+      "definitions": "The order-zero function is the factorial-weighted logarithm. The successor step sends a function to its value at the next index minus its value at the current index.",
+      "dependencies": "The replacement uses Lean natural recursion and real subtraction. The original paper uses the ordinary forward difference.",
+      "hypotheses": "Indices are naturals and the bound on starting index plus order keeps every evaluation of the base function in its positive-count domain.",
+      "nonvacuity": "The recursion is defined at every finite order, and admitted orders evaluate only a finite stencil of mathematically meaningful logarithms.",
+      "quantifiers": "The recursion starts at order zero and applies the same unit difference step once for each increase in the natural order.",
+      "scope_and_credit": "The forward difference comes from the abstract and Equation One. The revised recursion expresses the same operation in the frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the matching number is below two the condition is vacuous for that individual graph. At maximum order only starting index zero is allowed.",
+      "clause": "admissible-indices-and-sign",
+      "conclusion": "The iterated forward difference is required to be nonpositive at every admissible pair.",
+      "definitions": "For natural indices, order at least two and index plus order at most the matching number give exactly the two inclusive intervals in the manuscript.",
+      "dependencies": "This clause uses natural addition and order to express the index intervals and real order for the nonpositive bound.",
+      "hypotheses": "The lower order threshold is two, the first allowed starting index is zero, and the last is the difference between the matching number and the order.",
+      "nonvacuity": "Graph populations remain nonempty. At sizes with a graph admitting a matching of at least two edges, the inequality can be tested on admissible pairs.",
+      "quantifiers": "Every pair of natural order and starting index satisfying the bounds is checked simultaneously for each selected graph.",
+      "scope_and_credit": "The admissible orders and indices follow Equation Eighteen on page five and Equation One on page two of the authors’ fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the finitely many sizes below three, the extra values of the Lean real quotient have no effect on convergence along the natural numbers.",
+      "clause": "limiting-proportion",
+      "conclusion": "The asymptotic fraction of satisfying classes tends to one in the real topology as the number of vertices tends to infinity.",
+      "definitions": "The real quotient divides the number of eligible classes satisfying the full matching bound by the number of eligible classes.",
+      "dependencies": "The result uses natural cardinalities cast to the reals, real division and the natural at-top and real neighborhood filters.",
+      "hypotheses": "Every sufficiently large size has a positive denominator. The index and graph eligibility restrictions are evaluated before counting.",
+      "nonvacuity": "For each size at least three the complete graph provides an eligible class, and the satisfying classes form a subset of the eligible classes.",
+      "quantifiers": "The limit ranges over all sufficiently large natural vertex counts, pooling at each count every regular degree and both bipartiteness cases.",
+      "scope_and_credit": "Butera, Federbush and Pernici conjectured this limit in Section Three and restated it as vanishing violation frequency in Section Five.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ea7040dc16a9e4f50907370ce8fd07525f61f012376f636af168dc6a9bfbb49",
+  "repository": "lean4human/L4H-20261211-065940-DFF8-RegularBiconnectedGraphsAlmostAlwaysSatisfyDimerBounds",
+  "reviewer_operation": "site-review-EZTBUIQdypNIza3BjIS-uFjEgtAkJr9MpAkLz19AvHE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The author list and Section Three identify the original asymptotic conjecture. Pages two, five and six fix the graph domain, matching count, matching number, factorial-weighted logarithm, inclusive difference ranges and nonpositive sign. Section Four’s graph enumeration supports counting isomorphism classes, and Section Five restates convergence using the complementary violation frequency. The audited clauses account for graph eligibility, quotient and counts, maximum matching size, logarithm, replacement forward difference, universal admissible inequalities and the limiting proportion.",
+  "source_digest": "ef1cb4ec6b90106bb8f2f144613dbfbbf1bee280cf0a27b4a64ef4022a53f659",
+  "target_id": "proposition"
+}
