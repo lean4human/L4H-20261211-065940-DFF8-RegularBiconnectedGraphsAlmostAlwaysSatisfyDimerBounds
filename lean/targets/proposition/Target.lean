@@ -21,7 +21,7 @@ def wishpool_target_prop : Prop :=
         let ν : ℕ := sSup {j : ℕ | 0 < matchingCount G j}
         let f (j : ℕ) : ℝ := Real.log ((j.factorial * matchingCount G j : ℕ) : ℝ)
         ∀ k i : ℕ, 2 ≤ k → i + k ≤ ν →
-          Function.iterate (fwdDiff (1 : ℕ)) k f i ≤ 0
+          Nat.rec (motive := fun _ => ℕ → ℝ) f (fun _ g j => g (j + 1) - g j) k i ≤ 0
       (classCount (fun G => eligible G ∧ satisfiesBounds G) : ℝ) /
         (classCount eligible : ℝ))
     Filter.atTop (nhds (1 : ℝ))
